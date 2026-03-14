@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from stock_database.financial_taxonomy import GROUPS, TABLE_METRICS, industry_profile
 from stock_database.paths import default_db_path
 
-from . import db, html
+from . import db, ui_renderer
 from .analysis.annual_selector import (
     get_financial_ratios_annual,
     get_latest_year,
@@ -76,7 +76,7 @@ def _render_index_html(prefill_symbol: Optional[str] = None) -> HTMLResponse:
     """
     template_path = TEMPLATES_DIR / "index.html"
     if not template_path.exists():
-        return HTMLResponse(content=html.render_index(prefill_symbol=prefill_symbol))
+        return HTMLResponse(content=ui_renderer.render_index(prefill_symbol=prefill_symbol))
 
     asset_version = _compute_asset_version()
     content = template_path.read_text(encoding="utf-8").replace("__ASSET_VERSION__", asset_version)
